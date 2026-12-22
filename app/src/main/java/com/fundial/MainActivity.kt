@@ -178,10 +178,10 @@ class MainActivity : ComponentActivity() {
 
     private fun callVoicemail() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) {
-            toast("Geef eerst toestemming om te bellen (tik op de belknop)")
+            toast(R.string.voicemail_permission)
             return
         }
-        if (!startTelecomCall(Uri.fromParts("voicemail", "", null))) toast("Geen voicemail ingesteld")
+        if (!startTelecomCall(Uri.fromParts("voicemail", "", null))) toast(R.string.no_voicemail)
     }
 
     private fun phoneAppPackage(): String? = getSystemService(TelecomManager::class.java)?.defaultDialerPackage
@@ -212,9 +212,9 @@ class MainActivity : ComponentActivity() {
         startActivity(intent)
         true
     } catch (_: ActivityNotFoundException) {
-        if (!quiet) toast("Geen app gevonden om dit te openen")
+        if (!quiet) toast(R.string.no_app)
         false
     }
 
-    private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+    private fun toast(msg: Int) = Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
 }

@@ -1,5 +1,6 @@
 package com.fundial
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -171,7 +172,7 @@ fun NumberCard(text: String, fontSize: TextUnit, skin: Skin, modifier: Modifier 
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            "TELEFOON", color = skin.cardCaption, fontSize = 9.sp, letterSpacing = 3.sp,
+            stringResource(R.string.card_caption), color = skin.cardCaption, fontSize = 9.sp, letterSpacing = 3.sp,
             fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold,
             modifier = Modifier.align(Alignment.TopCenter).padding(top = 7.dp),
         )
@@ -186,13 +187,14 @@ fun NumberCard(text: String, fontSize: TextUnit, skin: Skin, modifier: Modifier 
 /** Hoorn op de haak. Indrukken tilt hem op; loslaten belt. */
 @Composable
 fun Handset(skin: Skin, onCall: () -> Unit, modifier: Modifier = Modifier) {
+    val callLabel = stringResource(R.string.call)
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val lift by animateFloatAsState(if (pressed) 1f else 0f, spring(dampingRatio = 0.55f), label = "lift")
 
     Canvas(
         modifier
-            .semantics { contentDescription = "Bellen" }
+            .semantics { contentDescription = callLabel }
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onCall),
     ) {
         val w = size.width

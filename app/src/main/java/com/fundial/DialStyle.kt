@@ -1,5 +1,6 @@
 package com.fundial
 
+import androidx.annotation.StringRes
 import android.content.Context
 import android.os.Build
 import androidx.compose.foundation.shape.CircleShape
@@ -16,13 +17,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-enum class ThemeChoice(val title: String, val description: String) {
-    SYSTEM("Systeem (Material You)", "Volgt de kleuren van je achtergrond en de donkere modus"),
-    ONEUI("One UI", "Lijkt op de Samsung Telefoon-app"),
-    RETRO("Retro 1960", "Zoals de tekeningen uit het Bell Labs-onderzoek"),
-    BAKELITE("Zwart bakeliet", "Glanzend zwart toestel uit de jaren 50–60"),
-    OFFICE("Beige kantoortoestel", "Het drukknoptoestel uit de jaren 70"),
-    COLOR("Rood plastic", "Gekleurd toestel uit de jaren 70"),
+enum class ThemeChoice(@StringRes val title: Int, @StringRes val description: Int) {
+    SYSTEM(R.string.style_system, R.string.style_system_desc),
+    ONEUI(R.string.style_oneui, R.string.style_oneui_desc),
+    RETRO(R.string.style_retro, R.string.style_retro_desc),
+    BAKELITE(R.string.style_bakelite, R.string.style_bakelite_desc),
+    OFFICE(R.string.style_office, R.string.style_office_desc),
+    COLOR(R.string.style_red, R.string.style_red_desc),
 }
 
 /** Materiaal en kleur van een "echte" oude telefoon. */

@@ -1,5 +1,6 @@
 package com.fundial
 
+import androidx.compose.ui.res.stringResource
 import android.content.ClipboardManager
 import android.content.Context
 import android.telephony.PhoneNumberUtils
@@ -99,7 +100,7 @@ fun DialerScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = { settings.layoutId = DialLayouts.next(layout.id, -1).id }) {
-                Icon(DialIcons.ChevronLeft, contentDescription = "Vorige layout", tint = style.subtle)
+                Icon(DialIcons.ChevronLeft, contentDescription = stringResource(R.string.previous_layout), tint = style.subtle)
             }
             Column(
                 Modifier
@@ -117,17 +118,17 @@ fun DialerScreen(
                     fontSize = 16.sp,
                 )
                 Text(
-                    "Groep ${DialLayouts.groupNames[layout.group - 1]}",
+                    stringResource(R.string.group, DialLayouts.groupNames[layout.group - 1]),
                     color = style.subtle,
                     fontFamily = style.fontFamily,
                     fontSize = 12.sp,
                 )
             }
             IconButton(onClick = { settings.layoutId = DialLayouts.next(layout.id, 1).id }) {
-                Icon(DialIcons.ChevronRight, contentDescription = "Volgende layout", tint = style.subtle)
+                Icon(DialIcons.ChevronRight, contentDescription = stringResource(R.string.next_layout), tint = style.subtle)
             }
             IconButton(onClick = onOpenSettings) {
-                Icon(DialIcons.More, contentDescription = "Instellingen", tint = style.subtle)
+                Icon(DialIcons.More, contentDescription = stringResource(R.string.settings), tint = style.subtle)
             }
         }
 
@@ -176,7 +177,7 @@ fun DialerScreen(
                         ),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(DialIcons.Backspace, contentDescription = "Wissen", tint = style.subtle)
+                    Icon(DialIcons.Backspace, contentDescription = stringResource(R.string.delete_digit), tint = style.subtle)
                 }
             }
         }
@@ -215,7 +216,7 @@ fun DialerScreen(
                     .clickable(onClick = onCall),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(DialIcons.Call, contentDescription = "Bellen", tint = style.onCall, modifier = Modifier.size(34.dp))
+                Icon(DialIcons.Call, contentDescription = stringResource(R.string.call), tint = style.onCall, modifier = Modifier.size(34.dp))
             }
             DialKey('#', symbolPx, style, onClick = { press('#') })
         }
@@ -227,12 +228,12 @@ fun DialerScreen(
             TextButton(onClick = onContacts) {
                 Icon(DialIcons.Person, contentDescription = null, tint = style.subtle)
                 Spacer(Modifier.width(8.dp))
-                Text("Contacten", color = style.content, fontFamily = style.fontFamily)
+                Text(stringResource(R.string.contacts), color = style.content, fontFamily = style.fontFamily)
             }
             TextButton(onClick = onRecents) {
                 Icon(DialIcons.History, contentDescription = null, tint = style.subtle)
                 Spacer(Modifier.width(8.dp))
-                Text("Recent", color = style.content, fontFamily = style.fontFamily)
+                Text(stringResource(R.string.recents), color = style.content, fontFamily = style.fontFamily)
             }
         }
     }

@@ -1,3 +1,41 @@
 <resources>
-    <string name="app_name">Fun Dial</string>
+    <string name="app_name" translatable="false">Fun Dial</string>
+    <string name="style_system">System (Material You)</string>
+    <string name="style_system_desc">Follows your wallpaper colors and dark mode</string>
+    <string name="style_oneui" translatable="false">One UI</string>
+    <string name="style_oneui_desc">Looks like the Samsung Phone app</string>
+    <string name="style_retro">Retro 1960</string>
+    <string name="style_retro_desc">Like the drawings from the Bell Labs study</string>
+    <string name="style_bakelite">Black bakelite</string>
+    <string name="style_bakelite_desc">Glossy black phone from the 50s and 60s</string>
+    <string name="style_office">Beige office phone</string>
+    <string name="style_office_desc">The push-button phone from the 70s</string>
+    <string name="style_red">Red plastic</string>
+    <string name="style_red_desc">Colorful phone from the 70s</string>
+    <string name="mark_faster">Significantly shorter keying time</string>
+    <string name="mark_fewer_errors">Significantly lower error rate</string>
+    <string name="mark_preferred">Significantly more preferred</string>
+    <string name="group">Group %1$s</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="section_style">Style</string>
+    <string name="section_keys">Keys</string>
+    <string name="section_layout">Layout</string>
+    <string name="letters">Letters under the digits</string>
+    <string name="tones">Key tones</string>
+    <string name="haptics">Vibrate on tap</string>
+    <string name="layout_intro">The 18 layouts from the Bell Labs study of push-button phones (1960). You can also switch with the arrows above the dial pad.</string>
+    <string name="section_dock">Use as your phone icon</string>
+    <string name="dock_help">1. Hold the Phone icon in your dock and remove it from the home screen. The app itself stays.\n2. Drag Fun Dial from the app list to that spot.\n3. Calls use your normal call screen. Contacts and Recents open your usual apps.</string>
+    <string name="long_press_help">Long press: 0 for +, 1 for voicemail, the number to paste, backspace to clear.</string>
+    <string name="previous_layout">Previous layout</string>
+    <string name="next_layout">Next layout</string>
+    <string name="delete_digit">Delete</string>
+    <string name="call">Call</string>
+    <string name="contacts">Contacts</string>
+    <string name="recents">Recents</string>
+    <string name="card_caption">TELEPHONE</string>
+    <string name="voicemail_permission">Allow calls first by tapping the call button</string>
+    <string name="no_voicemail">Voicemail is not set up</string>
+    <string name="no_app">No app found to open this</string>
 </resources>

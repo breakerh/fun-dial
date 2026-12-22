@@ -1,5 +1,6 @@
 package com.fundial
 
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -44,13 +45,13 @@ fun SettingsScreen(settings: AppSettings, style: DialStyle, onBack: () -> Unit) 
         item {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(56.dp)) {
                 IconButton(onClick = onBack) {
-                    Icon(DialIcons.Back, contentDescription = "Terug", tint = style.content)
+                    Icon(DialIcons.Back, contentDescription = stringResource(R.string.back), tint = style.content)
                 }
-                Text("Instellingen", fontSize = 22.sp, color = style.content, fontFamily = style.fontFamily)
+                Text(stringResource(R.string.settings), fontSize = 22.sp, color = style.content, fontFamily = style.fontFamily)
             }
         }
 
-        item { SectionTitle("Stijl", style) }
+        item { SectionTitle(stringResource(R.string.section_style), style) }
         items(ThemeChoice.entries) { choice ->
             Row(
                 Modifier
@@ -62,22 +63,21 @@ fun SettingsScreen(settings: AppSettings, style: DialStyle, onBack: () -> Unit) 
             ) {
                 RadioButton(selected = settings.theme == choice, onClick = { settings.theme = choice })
                 Column {
-                    Text(choice.title, color = style.content, fontFamily = style.fontFamily)
-                    Text(choice.description, color = style.subtle, fontSize = 13.sp, fontFamily = style.fontFamily)
+                    Text(stringResource(choice.title), color = style.content, fontFamily = style.fontFamily)
+                    Text(stringResource(choice.description), color = style.subtle, fontSize = 13.sp, fontFamily = style.fontFamily)
                 }
             }
         }
 
-        item { SectionTitle("Toetsen", style) }
-        item { SwitchRow("Letters onder de cijfers", settings.letters, style) { settings.letters = it } }
-        item { SwitchRow("Toetstonen", settings.tones, style) { settings.tones = it } }
-        item { SwitchRow("Trillen bij tikken", settings.haptics, style) { settings.haptics = it } }
+        item { SectionTitle(stringResource(R.string.section_keys), style) }
+        item { SwitchRow(stringResource(R.string.letters), settings.letters, style) { settings.letters = it } }
+        item { SwitchRow(stringResource(R.string.tones), settings.tones, style) { settings.tones = it } }
+        item { SwitchRow(stringResource(R.string.haptics), settings.haptics, style) { settings.haptics = it } }
 
         item {
-            SectionTitle("Layout", style)
+            SectionTitle(stringResource(R.string.section_layout), style)
             Text(
-                "De 18 varianten uit het Bell Labs-onderzoek naar drukknoptelefoons (1960). " +
-                    "Wisselen kan ook met de pijltjes bovenaan het toetsenblok.",
+                stringResource(R.string.layout_intro),
                 color = style.subtle, fontSize = 13.sp, fontFamily = style.fontFamily,
             )
             Spacer(Modifier.height(8.dp))
@@ -85,7 +85,7 @@ fun SettingsScreen(settings: AppSettings, style: DialStyle, onBack: () -> Unit) 
         items((1..6).toList()) { group ->
             Column(Modifier.padding(vertical = 6.dp)) {
                 Text(
-                    "Groep ${DialLayouts.groupNames[group - 1]}",
+                    stringResource(R.string.group, DialLayouts.groupNames[group - 1]),
                     color = style.content, fontWeight = FontWeight.Medium, fontFamily = style.fontFamily,
                 )
                 Spacer(Modifier.height(6.dp))
@@ -121,17 +121,14 @@ fun SettingsScreen(settings: AppSettings, style: DialStyle, onBack: () -> Unit) 
         item {
             Spacer(Modifier.height(8.dp))
             for (mark in Mark.entries) {
-                Text("${mark.symbol}  ${mark.label}", color = style.subtle, fontSize = 13.sp, fontFamily = style.fontFamily)
+                Text("${mark.symbol}  ${stringResource(mark.label)}", color = style.subtle, fontSize = 13.sp, fontFamily = style.fontFamily)
             }
         }
 
-        item { SectionTitle("Als telefoon-icoon gebruiken", style) }
+        item { SectionTitle(stringResource(R.string.section_dock), style) }
         item {
             Text(
-                "1. Houd het Telefoon-icoon in je dock ingedrukt en kies Verwijderen (alleen uit het dock, de app blijft).\n" +
-                    "2. Sleep Fun Dial vanuit de app-lijst naar die plek.\n" +
-                    "3. Bellen gaat via het normale Samsung-gespreksscherm. Contacten en Recent openen de gewone apps.\n" +
-                    "Lang drukken: 0 = +, 1 = voicemail, op het nummer = plakken, op wissen = alles weg.",
+                stringResource(R.string.dock_help) + "\n\n" + stringResource(R.string.long_press_help),
                 color = style.content, fontSize = 14.sp, lineHeight = 21.sp, fontFamily = style.fontFamily,
             )
         }

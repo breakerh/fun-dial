@@ -1,14 +1,15 @@
 package com.fundial
 
+import androidx.annotation.StringRes
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.sin
 
 /** Uitkomsten uit het Bell Labs-onderzoek (1960), zoals in de legenda van de tekening. */
-enum class Mark(val symbol: String, val label: String) {
-    FASTER("*", "Significant snellere toetstijd"),
-    FEWER_ERRORS("†", "Significant minder fouten"),
-    PREFERRED("‡", "Significant vaker de voorkeur"),
+enum class Mark(val symbol: String, @StringRes val label: Int) {
+    FASTER("*", R.string.mark_faster),
+    FEWER_ERRORS("†", R.string.mark_fewer_errors),
+    PREFERRED("‡", R.string.mark_preferred),
 }
 
 /** Middelpunt van een toets, in de eigen eenheden van de layout. */

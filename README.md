@@ -2,7 +2,7 @@
 
 An Android dial pad with the 18 push-button layouts Bell Labs tested around 1960, before the keypad we know today became the standard. Pick a circle, a cross, a diagonal or a triangle, and make real calls with it.
 
-The app's interface is in Dutch.
+The idea came from a comment on a Reddit post about why phone keys are numbered the other way around from a calculator: phones start with 1-2-3 at the top, calculators with 7-8-9.
 
 <p>
   <img src="docs/screenshots/bakelite.png" width="24%" alt="Black bakelite style with a horseshoe layout">
@@ -17,6 +17,7 @@ The app's interface is in Dutch.
 - **Six styles:** Material You, One UI look, Retro 1960, black bakelite, beige office phone and red plastic. The last three have 3D keys, a metal ring, a number card and a handset as the call button.
 - **Real calls** through Android's own phone system, with your normal in-call screen.
 - **Key tones, vibration and letters** under the digits, each of which you can turn off.
+- **Seven languages:** see below.
 - **Long press:** 0 for +, 1 for voicemail, the number to paste, backspace to clear.
 
 <p>
@@ -26,6 +27,20 @@ The app's interface is in Dutch.
 </p>
 
 The screenshots are rendered from the app's code; fonts and colours differ a little per phone.
+
+## Languages
+
+The app follows your phone's language:
+
+- English
+- Dutch (Nederlands)
+- German (Deutsch)
+- French (Français)
+- Spanish (Español)
+- Italian (Italiano)
+- Portuguese (Português)
+
+Any other language falls back to English. Spotted a clumsy translation? The texts are in [`app/src/main/res`](app/src/main/res), in one `strings.xml` per language, and corrections are welcome.
 
 ## Install
 
